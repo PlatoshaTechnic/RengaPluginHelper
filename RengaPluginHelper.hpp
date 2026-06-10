@@ -30,29 +30,18 @@
 #include <cassert>
 #include <cstdint>
 #include <string>
+#include <OAIdl.h>
+#include <OCIdl.h>
 
 #pragma pack(push, 8)
 #include <comdef.h>
 
 
 namespace Renga {
-	struct __declspec(uuid("0ec5d324-8b9f-4d30-84ed-ab711618d1c1")) __Renga;
-	struct __declspec(uuid("ab11d0cf-6622-4962-bd64-d8dc197e8de7")) IUI;
-	struct __declspec(uuid("5fb2d8a8-ee98-41bf-94a9-97d9bdbf246f")) IAction;
-	struct __declspec(uuid("38bd3999-a5f5-4b19-a59b-99e5c41bed1d")) IImage;
 	enum ImageFormat : int;
-	struct __declspec(uuid("cf2faa60-465c-4aac-a202-09f19799452f")) IUIPanelExtension;
-	struct __declspec(uuid("57477194-72a3-4f0d-a722-462d5df46f62")) ISplitButton;
-	struct __declspec(uuid("2e341e2e-923b-47ac-9777-919af8b6fdf5")) IDropDownButton;
-	struct __declspec(uuid("91404937-1786-43b9-8b97-4b1e3d7a72fd")) IToolButton;
 	enum ViewType : int;
-	struct __declspec(uuid("4538c4d5-5fe0-4288-8e58-30f099b8b703")) IContextMenu;
-	struct __declspec(uuid("f7a588de-f313-4312-931d-9c65159717b3")) IContextMenuItem;
-	struct __declspec(uuid("4b5ed39f-69af-4ed6-a76a-1c83c85871a5")) IContextMenuNodeItem;
 	enum ContextMenuShowCase : int;
 	enum MessageIcon : int;
-	struct __declspec(uuid("d4553852-96ba-4f90-a33a-5bc6c4379045")) IOperation;
-	struct __declspec(uuid("8bcca074-d8d4-4ebb-85ff-e558db1660ed")) IProperty;
 	enum PropertyType : int;
 	enum AngleUnit : int;
 	enum AreaUnit : int;
@@ -60,45 +49,89 @@ namespace Renga {
 	enum Logical : int;
 	enum MassUnit : int;
 	enum VolumeUnit : int;
+	enum ParameterValueType : int;
+	enum ParameterType : int;
+	enum QuantityType : int;
+	enum Curve2DType : int;
+	enum Curve3DType : int;
+	enum FlowDirectionType : int;
+	enum PortRole : int;
+	enum LayeredMaterialGroup : int;
+	enum ReinforcementUnitType : int;
+	enum ProjectType : int;
+	enum AutocadVersion : int;
+	enum SystemCategory : int;
+	enum PlumbingFixtureCategory : int;
+	enum EquipmentCategory : int;
+	enum IfcVersion : int;
+	enum VisualStyle : int;
+	enum EventType : int;
+	enum PageOrientation : int;
+	enum LineStyle : int;
+	enum RoofEdgeShape : int;
+	enum PipeConnectionType : int;
+	enum DuctConnectionType : int;
+	enum DuctProfile : int;
+	enum PipeThreadSize : int;
+
+	struct Application; // coclass
+	struct PropertyDescription;
+	struct Point3D;
+	struct Vector3D;
+	struct Placement3D;
+	struct Point2D;
+	struct Vector2D;
+	struct Cube;
+	struct __MIDL___MIDL_itf_RengaCOMAPI_0002_0237_0001;
+	struct RichTextToken;
+	struct Color;
+	struct FontStyle;
+	struct Rect;
+	struct Placement2D;
+	struct Triangle;
+	struct FloatPoint3D;
+	struct FloatVector3D;
+	struct FloatPoint2D;
+	struct RouteJointParams;
+	struct ProductVersion;
+	typedef struct __MIDL___MIDL_itf_RengaCOMAPI_0002_0237_0001 LayeredMaterialIdGroupPair;
+
+	struct __declspec(uuid("0ec5d324-8b9f-4d30-84ed-ab711618d1c1")) __Renga;
+	struct __declspec(uuid("ab11d0cf-6622-4962-bd64-d8dc197e8de7")) IUI;
+	struct __declspec(uuid("5fb2d8a8-ee98-41bf-94a9-97d9bdbf246f")) IAction;
+	struct __declspec(uuid("38bd3999-a5f5-4b19-a59b-99e5c41bed1d")) IImage;
+	struct __declspec(uuid("cf2faa60-465c-4aac-a202-09f19799452f")) IUIPanelExtension;
+	struct __declspec(uuid("57477194-72a3-4f0d-a722-462d5df46f62")) ISplitButton;
+	struct __declspec(uuid("2e341e2e-923b-47ac-9777-919af8b6fdf5")) IDropDownButton;
+	struct __declspec(uuid("91404937-1786-43b9-8b97-4b1e3d7a72fd")) IToolButton;
+	struct __declspec(uuid("4538c4d5-5fe0-4288-8e58-30f099b8b703")) IContextMenu;
+	struct __declspec(uuid("f7a588de-f313-4312-931d-9c65159717b3")) IContextMenuItem;
+	struct __declspec(uuid("4b5ed39f-69af-4ed6-a76a-1c83c85871a5")) IContextMenuNodeItem;
+	struct __declspec(uuid("d4553852-96ba-4f90-a33a-5bc6c4379045")) IOperation;
+	struct __declspec(uuid("8bcca074-d8d4-4ebb-85ff-e558db1660ed")) IProperty;
 	struct __declspec(uuid("f8c7f785-4da3-4f3f-bb0d-a6e41a5b86a2")) IPropertyContainer;
 	struct __declspec(uuid("ee27e9f3-f775-4ad4-841a-55aa500006fa")) IGuidCollection;
 	struct __declspec(uuid("58500a91-b7bb-4dff-ba50-a46f28407954")) IPropertyManager;
-	struct PropertyDescription;
 	struct __declspec(uuid("1d239235-d8be-4e3c-8291-81aef7cf1f4c")) IPropertyDescription;
 	struct __declspec(uuid("094116c5-005e-4bde-a147-e16bd5807364")) IParameter;
-	enum ParameterValueType : int;
 	struct __declspec(uuid("bfb03135-9584-4896-8097-05080e9ddc0d")) IParameterDefinition;
-	enum ParameterType : int;
 	struct __declspec(uuid("29cccdc9-6440-4a72-8198-047d9006d3b8")) IParameterContainer;
 	struct __declspec(uuid("41d65038-b943-4bbf-bc82-0ea6cfbb8745")) IModelObject;
 	struct __declspec(uuid("c25f8e02-57b2-41af-8e2a-93c555c7bead")) IQuantityContainer;
 	struct __declspec(uuid("060af337-d388-43dd-a1ad-5fb5c56a3564")) IQuantity;
-	enum QuantityType : int;
 	struct __declspec(uuid("755196ef-fde0-4504-b867-662e235009c0")) ILevel;
 	struct __declspec(uuid("7686e4a0-7b9e-46f9-8e8a-c1ef314a2c79")) IPlacement3D;
-	struct Point3D;
-	struct Vector3D;
 	struct __declspec(uuid("f86896f2-82bf-4b35-a1de-c0fd8924a30b")) ITransform3D;
-	struct Placement3D;
 	struct __declspec(uuid("b102200d-6789-4a57-a97e-16dc283cad38")) IRoom;
-	struct Point2D;
 	struct __declspec(uuid("db74facf-ac6e-44dc-8023-7b1799280a02")) IRoomRegionDescription;
 	struct __declspec(uuid("93537c3a-ef32-46c1-bfa5-8bcc5865b7aa")) IRegion2D;
 	struct __declspec(uuid("0af85250-03b4-4de4-bd7d-42da4221dc8e")) ICurve2D;
-	enum Curve2DType : int;
 	struct __declspec(uuid("0b6b049f-f697-4c39-8620-39444d79b078")) ITransform2D;
-	struct Vector2D;
 	struct __declspec(uuid("7302ebae-6e39-4831-8b56-7b79ba6c5c8e")) ICurve3D;
-	enum Curve3DType : int;
-	struct Cube;
 	struct __declspec(uuid("b2cce71a-fb49-406c-92cc-3b6782988bab")) IEntityWithPorts;
 	struct __declspec(uuid("35d49f52-2be4-4f7b-960f-79fd1b64a28b")) IPort;
-	enum FlowDirectionType : int;
-	enum PortRole : int;
 	struct __declspec(uuid("e14d80b2-00c9-41f3-92d7-879bff6cf0d0")) IObjectWithMaterial;
 	struct __declspec(uuid("c1f50bf7-da6e-430a-a1da-6f7eac914bca")) IObjectWithLayeredMaterial;
-	struct __MIDL___MIDL_itf_RengaCOMAPI_0002_0237_0001;
-	enum LayeredMaterialGroup : int;
 	struct __declspec(uuid("c1c6924e-6b1b-4626-a392-2151e1dce223")) ILayerCollection;
 	struct __declspec(uuid("b8cfc5c9-1de8-4a98-9084-107793849c9f")) ILayer;
 	struct __declspec(uuid("952b2e3a-0aee-4744-9587-ff2c6bb1b388")) ILevelObject;
@@ -114,21 +147,12 @@ namespace Renga {
 	struct __declspec(uuid("973e3683-41f1-41a6-b690-e67ba4315b68")) IReinforcementUnitUsage;
 	struct __declspec(uuid("d1a3c557-a785-4863-92bb-4c3db1cc5e14")) IRichTextDocument;
 	struct __declspec(uuid("f10116fc-7a17-42ff-ad50-447e120b95de")) IRichTextParagraph;
-	struct RichTextToken;
-	struct Color;
-	struct FontStyle;
 	struct __declspec(uuid("08318a1b-6eee-47b1-98af-e7611cc2873e")) ITextObject;
-	struct Rect;
 	struct __declspec(uuid("c5d27be1-9a4c-4a9d-b114-c1f2eccc1986")) IBaseline2DObject;
-	struct Placement2D;
 	struct __declspec(uuid("9843b29a-142b-4481-b938-6439437a0de1")) IPlacement2DObject;
 	struct __declspec(uuid("80183df8-fbc0-4403-a822-8b04447cdebe")) IPlacement2D;
 	struct __declspec(uuid("7fe2a5dc-c313-4734-89af-6cc781f7b403")) IBaseline3DObject;
 	struct __declspec(uuid("00373307-761c-41df-853b-de18750905f8")) IGrid;
-	struct Triangle;
-	struct FloatPoint3D;
-	struct FloatVector3D;
-	struct FloatPoint2D;
 	struct __declspec(uuid("ece43445-ac1c-441e-980c-187e6a033deb")) IMesh;
 	struct __declspec(uuid("081f31cb-f579-4586-9c4f-5b110fe129d2")) IExportedObject3D;
 	struct __declspec(uuid("4ac64470-f1e9-407d-8504-0d464dc6d9eb")) IExportedObject3DCollection;
@@ -150,11 +174,8 @@ namespace Renga {
 	struct __declspec(uuid("e8a39aa8-eb26-4c6f-8777-d1fcf59c05c3")) IReinforcementUnitStyleManager;
 	struct __declspec(uuid("dcbd4ccb-e29b-4d86-87ea-4f8c4a667f24")) IRebarStyle;
 	struct __declspec(uuid("256f3705-30f3-4043-bd2d-d3bda77f70a7")) IReinforcementUnitStyle;
-	enum ReinforcementUnitType : int;
-	enum ProjectType : int;
 	struct __declspec(uuid("2edda574-0bd3-4f87-960c-edffb091a0e4")) IDrawingCollection;
 	struct __declspec(uuid("1535e672-26e0-4315-8c65-a7dd9d447921")) IDrawing;
-	enum AutocadVersion : int;
 	struct __declspec(uuid("7b27f1d3-150b-46c2-a7e5-5225f09a863e")) ITitleBlockInstance;
 	struct __declspec(uuid("8d95843d-4602-4b68-810a-d15f545971b8")) IProfileDescriptionManager;
 	struct __declspec(uuid("2c0e54a1-59af-4aef-8229-5e3e286fae91")) IProfileDescription;
@@ -166,15 +187,11 @@ namespace Renga {
 	struct __declspec(uuid("45b5b05e-fc6f-4c9d-ad9b-9be6f77a20dc")) IColumnStyle;
 	struct __declspec(uuid("c2785f49-3d37-441c-97df-df4d2376cc2d")) ISystemStyleManager;
 	struct __declspec(uuid("7f7b8800-ab8c-4b93-9c05-1d658a749f80")) ISystemStyle;
-	enum SystemCategory : int;
 	struct __declspec(uuid("90f39dbf-f0f1-41f7-815a-882f55bf7fd5")) IPlumbingFixtureStyleManager;
 	struct __declspec(uuid("adce0582-6871-439e-b119-a2985ed49a02")) IPlumbingFixtureStyle;
-	enum PlumbingFixtureCategory : int;
 	struct __declspec(uuid("0c823269-545e-40d1-abfe-03cfe082ef31")) IEquipmentStyleManager;
 	struct __declspec(uuid("66f65eb4-09b1-402b-b9e3-d11812926240")) IEquipmentStyle;
-	enum EquipmentCategory : int;
 	struct __declspec(uuid("b62f2b91-302b-4844-8ed3-f781de76e678")) IIfcExportSettings;
-	enum IfcVersion : int;
 	struct __declspec(uuid("0e1f3d79-34b1-47d4-83b5-2de09bf8b719")) IProjectInfo;
 	struct __declspec(uuid("872aa77a-aecb-47ca-b4e4-1eb6b791c7e2")) IBuildingInfo;
 	struct __declspec(uuid("022b1a15-13ad-4cc0-bda9-5c514b1a8cbd")) IPostalAddress;
@@ -187,14 +204,11 @@ namespace Renga {
 	struct __declspec(uuid("d98d9646-3580-4957-bf33-be490930f7f6")) IElectricalSystemConnectionParameters;
 	struct __declspec(uuid("86ae7780-872d-421b-aeb4-a984a5a9afc8")) IView;
 	struct __declspec(uuid("26e2531e-bebb-4691-817d-d47c932d05e5")) IModelView;
-	enum VisualStyle : int;
 	struct __declspec(uuid("30312349-6caa-4263-a6c9-720bf1e88f0c")) IView3DParams;
 	struct __declspec(uuid("63004d82-81b0-4127-bd0b-d1d977081953")) ILevelViewParams;
 	struct __declspec(uuid("4a745d03-5417-4a01-8ea0-3700ae967411")) IEvent;
-	enum EventType : int;
 	struct __declspec(uuid("8b4f0728-578d-43a1-b6b5-f02f75e72e92")) IApplicationCloseEvent;
 	struct __declspec(uuid("208b6d44-70cc-483e-a82c-35e6fec4b326")) IProjectCloseEvent;
-	enum PageOrientation : int;
 	struct __declspec(uuid("4792885f-579e-4eda-948d-8923485715bc")) IArc2D;
 	struct __declspec(uuid("e62a932a-63af-4d16-bfcb-6dc44b729374")) IPolyCurve2D;
 	struct __declspec(uuid("8fd0c47d-e71c-4e29-9665-94c33e63dc79")) ICurve2DCollection;
@@ -208,31 +222,21 @@ namespace Renga {
 	struct __declspec(uuid("5677902a-2b9c-4ddb-a4de-ed3711c251fc")) IWindowParams;
 	struct __declspec(uuid("9b61b244-db0d-448e-8912-6be23b8c1aa3")) IDoorParams;
 	struct __declspec(uuid("17a34aee-c4db-46c8-9275-3f04ac2ec0d7")) ILine3DParams;
-	enum LineStyle : int;
 	struct __declspec(uuid("777a1a04-55b4-4c5c-ba0a-87495592a31a")) IOpeningParams;
 	struct __declspec(uuid("944227ae-299e-4b60-8557-f14b7492e6e4")) IRouteParams;
-	struct RouteJointParams;
 	struct __declspec(uuid("693650f8-47fd-46a8-8380-d43f07d9ae12")) IObjectOnRoutePlacement;
 	struct __declspec(uuid("f8c12054-c1ff-4605-8c01-f1926123aa92")) IFlowSegmentPlacement;
 	struct __declspec(uuid("f21fc0e1-f0c0-46df-9ae1-54a7c03fdaa9")) IScreenshotSettings;
 	struct __declspec(uuid("d3af0c63-0929-4e7f-a4a6-04849dbfa2e6")) IScreenshotService;
 	struct __declspec(uuid("05cc27df-c496-4fbc-be1a-a0b116c4d07b")) IRoofSlopes;
-	enum RoofEdgeShape : int;
 	struct __declspec(uuid("ef141d65-6fe0-4360-9b93-9ad624b16c25")) IPortPipeParams;
-	enum PipeConnectionType : int;
 	struct __declspec(uuid("6278350a-7888-4e51-9a29-acbd6b651d55")) IPortDuctParams;
-	enum DuctConnectionType : int;
-	enum DuctProfile : int;
-	enum PipeThreadSize : int;
 	struct __declspec(uuid("90752235-e251-4746-b5da-bf10025429b4")) IMath;
 	struct __declspec(uuid("175a3cec-1e06-47fa-aaf6-ce8148d06f54")) _ISelectionEvents;
 	struct __declspec(uuid("23317d10-a9d1-49e1-b2f2-00d4e5507140")) _IApplicationEvents;
 	struct __declspec(uuid("c9e692d6-2163-4fd3-be06-11b723316b6e")) _IActionEvents;
-	struct /* coclass */ Application;
 	struct __declspec(uuid("ee71e77c-64bb-45a1-9311-9945c13a82dc")) IApplication;
 	struct __declspec(uuid("7ef3b7d7-8854-49dd-bc2c-81cca3fb4b47")) ISelection;
-	struct ProductVersion;
-	typedef struct __MIDL___MIDL_itf_RengaCOMAPI_0002_0237_0001 LayeredMaterialIdGroupPair;
 
 	// Smart pointer typedef declarations
 	_COM_SMARTPTR_TYPEDEF(IImage, __uuidof(IImage));
@@ -10531,7 +10535,6 @@ namespace Renga {
 	}
 
 
-
     template <typename T>
     class EventHandler : public IDispatch {
     protected:
@@ -10945,8 +10948,8 @@ namespace Renga {
     }
 }
 
-#pragma pack(pop)
 
+#pragma pack(pop)
 
 
 #define EXPORT_PLUGIN(PLUGIN) extern "C" __declspec(dllexport) Renga::IPlugin* createPlugin() { return new PLUGIN(); }
